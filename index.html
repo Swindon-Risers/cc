@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {'analytics_storage': 'denied'});
+</script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=G-Q5MM2MZ1P6"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -551,6 +556,35 @@ var burger=document.getElementById('burger'),navmenu=document.getElementById('na
 function closeMenu(){if(!navmenu)return;navmenu.classList.remove('open');document.body.classList.remove('menu-open');if(burger)burger.setAttribute('aria-expanded','false')}
 function openMenu(){if(!navmenu)return;navmenu.classList.add('open');document.body.classList.add('menu-open');if(burger)burger.setAttribute('aria-expanded','true');if(menuclose)menuclose.focus()}
 if(burger&&navmenu){burger.addEventListener('click',function(){if(navmenu.classList.contains('open')){closeMenu();burger.focus()}else{openMenu()}});if(menuclose)menuclose.addEventListener('click',function(){closeMenu();burger.focus()});navmenu.addEventListener('click',function(e){if(e.target.closest('a')){closeMenu();return}if(e.target.closest('button'))return;closeMenu();burger.focus()});document.addEventListener('click',function(e){if(!navmenu.classList.contains('open'))return;if(e.target.closest('#navmenu')||e.target.closest('#burger'))return;closeMenu()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navmenu.classList.contains('open')){closeMenu();burger.focus()}})}
+})();
+</script>
+<div id="cookie-banner" role="dialog" aria-label="Cookie consent" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#111111;color:#ffffff;border-top:3px solid #fb7b1d;padding:16px 20px;box-sizing:border-box;">
+  <p style="margin:0 0 12px;font-size:15px;line-height:1.5;">We use cookies to see how visitors use our site (Google Analytics). Accept or decline &mdash; the site works the same either way.</p>
+  <div style="display:flex;gap:10px;">
+    <button id="cookie-accept" type="button" style="background:#fb7b1d;color:#ffffff;border:0;border-radius:6px;padding:10px 22px;font-size:15px;font-weight:700;cursor:pointer;">Accept</button>
+    <button id="cookie-decline" type="button" style="background:transparent;color:#ffffff;border:1px solid #888888;border-radius:6px;padding:10px 22px;font-size:15px;cursor:pointer;">Decline</button>
+  </div>
+</div>
+<script>
+(function(){
+  function hide(){ var b=document.getElementById('cookie-banner'); if(b){ b.style.display='none'; } }
+  try{
+    var choice=localStorage.getItem('risers-cookie-choice');
+    if(choice==='accepted'){ gtag('consent','update',{'analytics_storage':'granted'}); return; }
+    if(choice==='declined'){ return; }
+  }catch(e){}
+  var banner=document.getElementById('cookie-banner');
+  if(!banner){ return; }
+  banner.style.display='block';
+  document.getElementById('cookie-accept').addEventListener('click',function(){
+    try{ localStorage.setItem('risers-cookie-choice','accepted'); }catch(e){}
+    gtag('consent','update',{'analytics_storage':'granted'});
+    hide();
+  });
+  document.getElementById('cookie-decline').addEventListener('click',function(){
+    try{ localStorage.setItem('risers-cookie-choice','declined'); }catch(e){}
+    hide();
+  });
 })();
 </script>
 </body></html>
