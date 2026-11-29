@@ -541,4 +541,5 @@ function openMenu(){if(!navmenu)return;navmenu.classList.add('open');document.bo
 if(burger&&navmenu){burger.addEventListener('click',function(){if(navmenu.classList.contains('open')){closeMenu();burger.focus()}else{openMenu()}});if(menuclose)menuclose.addEventListener('click',function(){closeMenu();burger.focus()});navmenu.addEventListener('click',function(e){if(e.target.closest('a')){closeMenu();return}if(e.target.closest('button'))return;closeMenu();burger.focus()});document.addEventListener('click',function(e){if(!navmenu.classList.contains('open'))return;if(e.target.closest('#navmenu')||e.target.closest('#burger'))return;closeMenu()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navmenu.classList.contains('open')){closeMenu();burger.focus()}})}
 })();
 </script>
+<script data-goatcounter="https://swindonrisers.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
